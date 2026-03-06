@@ -1,0 +1,670 @@
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      
+  /* ===== Header with Green Gradient ===== */
+.top {
+    background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+    color: white;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.logo-container {
+    flex-shrink: 0; /* يمنع تصغير الشعار */
+}
+
+.logo {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    border: 3px solid #a5d6a7;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.title {
+    font-size: 2.5rem;
+    text-align: right;
+    letter-spacing: 1px;
+    font-weight: 300;
+    color: #e8f5e9;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    margin: 0;
+    white-space: nowrap; /* يمنع كسر العنوان لسطر جديد */
+    transition: all 0.3s ease;
+}
+
+.title span {
+    font-weight: 600;
+    color: #a5d6a7;
+}
+
+/* ===== Responsive Design for Small Screens ===== */
+@media (max-width: 992px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .logo {
+        height: 60px;
+        width: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .top {
+        flex-direction: column;
+        justify-content: center;
+        gap: 1rem;
+        padding: 1.5rem 1rem;
+    }
+    
+    .logo-container {
+        margin-bottom: 0.5rem;
+    }
+    
+    .logo {
+        height: 80px; /* شعار أكبر في المنتصف */
+        width: 80px;
+        border-width: 4px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .title {
+        font-size: 2rem;
+        text-align: center;
+        white-space: normal; /* يسمح بكسر السطر */
+        width: 100%;
+        word-break: break-word;
+    }
+}
+
+@media (max-width: 480px) {
+    .top {
+        gap: 0.8rem;
+        padding: 1.2rem 0.8rem;
+    }
+    
+    .logo {
+        height: 70px;
+        width: 70px;
+    }
+    
+    .title {
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+}
+
+/* للشاشات الصغيرة جداً */
+@media (max-width: 360px) {
+    .logo {
+        height: 60px;
+        width: 60px;
+    }
+    
+    .title {
+        font-size: 1.4rem;
+    }
+}
+/* ===== Buttons with Green Gradient ===== */
+.btn button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #388e3c, #81c784); /* تدرج أخضر */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn button:hover {
+    background: linear-gradient(135deg, #1b5e20, #66bb6a); /* أخضر داكن عند المرور */
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.btn button:active {
+    transform: scale(0.95);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #0d3b12, #2e7d32);
+}
+
+.btn button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.5);
+}
+
+      /* Slider Container - Ensure it doesn't overlap buttons */
+      .slider-container {
+        max-width: 1200px;
+        margin: 2rem auto 3rem;
+        padding: 0 1rem;
+        position: relative;
+        z-index: 1;
+      }
+      
+      .slider {
+        position: relative;
+        height: 500px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+      
+      .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+      }
+      
+      .slide.active {
+        opacity: 1;
+      }
+      
+      .prev, .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(26, 60, 64, 0.8);
+        color: white;
+        border: none;
+        padding: 1rem;
+        cursor: pointer;
+        font-size: 1.5rem;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        z-index: 10;
+      }
+      
+      .prev:hover, .next:hover {
+        background-color: rgba(212, 175, 55, 0.9);
+      }
+      
+      .prev {
+        left: 20px;
+      }
+      
+      .next {
+        right: 20px;
+      }
+      
+      .slider-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+        color: white;
+        padding: 2rem;
+        z-index: 5;
+      }
+      
+      .slider-caption h3 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+        color: #d4af37;
+      }
+      
+      .slider-caption p {
+        font-size: 1.1rem;
+        max-width: 600px;
+      }
+      
+      /* Hotel Info Section */
+      .hotel-info {
+        max-width: 1200px;
+        margin: 4rem auto;
+        padding: 0 1rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      
+      .info-card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+      
+      .info-card:hover {
+        transform: translateY(-5px);
+      }
+      
+      .info-card h3 {
+        color: #1a3c40;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      
+      .info-card h3 i {
+        color: #d4af37;
+      }
+      
+      .info-card p {
+        color: #555;
+      }
+      
+      .footer {
+        background-color: #1a3c40;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 4rem;
+      }
+      
+      .footer p {
+        margin-bottom: 0.5rem;
+      }
+      
+      .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+      
+      .contact-info div {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .title {
+          font-size: 1.8rem;
+        }
+        
+        .logo-container {
+          position: relative;
+          left: 0;
+          top: 0;
+          transform: none;
+          margin-bottom: 1rem;
+        }
+        
+        .top {
+          flex-direction: column;
+          text-align: center;
+        }
+        
+        .slider {
+          height: 350px;
+        }
+        
+        .btn {
+          padding: 0.8rem 1.5rem;
+          font-size: 1rem;
+        }
+        
+        .button-container {
+          gap: 1rem;
+        }
+        
+        .slider-caption h3 {
+          font-size: 1.4rem;
+        }
+        
+        .slider-caption p {
+          font-size: 1rem;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .slider {
+          height: 250px;
+        }
+        
+        .title {
+          font-size: 1.5rem;
+        }
+        
+        .btn {
+          width: 100%;
+          max-width: 250px;
+        }
+        
+        .button-container {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+  
+  body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+            padding: 20px;
+        }
+
+        .dark-mode {
+            background-color: #121212;
+            color: #ffffff;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        #modeBtn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 1000;
+}
+body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+       
+      
+        #desc {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9, #a5d6a7);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
+    font-size: 18px;
+    line-height: 1.8;
+    color: #1b5e20;
+    text-align: justify;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #66bb6a;
+}
+
+/* ===== تأثير عند المرور ===== */
+#desc:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(27, 94, 32, 0.35);
+    background: linear-gradient(135deg, #c8e6c9, #81c784, #66bb6a);
+}
+
+/* ===== تأثير إضاءة متحركة ===== */
+#desc::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0.3),
+        rgba(255,255,255,0.0),
+        rgba(255,255,255,0.3)
+    );
+    transform: skewX(-25deg);
+    transition: 0.6s;
+}
+
+#desc:hover::before {
+    left: 120%;
+}
+
+/* ===== تأثير عند الضغط ===== */
+#desc:active {
+    transform: scale(0.98);
+}
+.zoom-buttons {
+    text-align: center;
+    margin: 20px 0;
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.zoom-buttons button {
+    padding: 8px 14px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    transition: background 0.3s ease;
+}
+
+.zoom-buttons button:hover {
+    background-color: #45a049;
+}
+
+      /* إضافة التنسيقات للزر */
+      .read-button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        margin: 15px 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+      }
+      
+      .read-button:hover {
+        background-color: #45a049;
+        transform: scale(1.05);
+      }
+      
+      .read-button.speaking {
+        background-color: #ff9800;
+      }
+      
+      .stop-button {
+        background-color: #f44336;
+        margin-left: 10px;
+      }
+      
+      .stop-button:hover {
+        background-color: #da190b;
+      }
+    /* ===== تنسيق الأزرار الجديد - في الوسط على سطرين ===== */
+.nav-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px 30px;
+    margin: 30px auto;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.nav-buttons button,
+.nav-buttons .btn,
+.nav-buttons a {
+    flex: 0 1 auto;
+    min-width: 160px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    background: linear-gradient(135deg, #2e7d32, #66bb6a);
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+
+/* تدرج لوني مختلف لبعض الأزرار للتنوع */
+.nav-buttons button:nth-child(even) {
+    background: linear-gradient(135deg, #1b5e20, #81c784);
+}
+
+.nav-buttons button:nth-child(3),
+.nav-buttons button:nth-child(6) {
+    background: linear-gradient(135deg, #0d3b12, #4caf50);
+}
+
+/* تأثير حركي عند المرور */
+.nav-buttons button:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(46, 125, 50, 0.5);
+    background: linear-gradient(135deg, #1b5e20, #4caf50);
+}
+
+/* تأثير إضاءة عند المرور */
+.nav-buttons button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: left 0.6s ease;
+}
+
+.nav-buttons button:hover::before {
+    left: 100%;
+}
+
+/* تأثير عند الضغط */
+.nav-buttons button:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* تنسيق النص العربي */
+.nav-buttons button {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl;
+}
+
+/* للشاشات المتوسطة - سطرين مع تقليل حجم الأزرار */
+@media (max-width: 768px) {
+    .nav-buttons {
+        gap: 15px 20px;
+        padding: 15px;
+    }
+    
+    .nav-buttons button {
+        min-width: 140px;
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+}
+
+/* للشاشات الصغيرة - سطرين مع أزرار أصغر */
+@media (max-width: 640px) {
+    .nav-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        max-width: 500px;
+    }
+    
+    .nav-buttons button {
+        min-width: 0;
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    /* توزيع الأزرار على سطرين */
+    .nav-buttons button:nth-child(1) { grid-column: 1; }
+    .nav-buttons button:nth-child(2) { grid-column: 2; }
+    .nav-buttons button:nth-child(3) { grid-column: 3; }
+    .nav-buttons button:nth-child(4) { grid-column: 1; grid-row: 2; }
+    .nav-buttons button:nth-child(5) { grid-column: 2; grid-row: 2; }
+    .nav-buttons button:nth-child(6) { grid-column: 3; grid-row: 2; }
+    .nav-buttons button:nth-child(7) { 
+        grid-column: 2; 
+        grid-row: 3;
+        width: 80%;
+        margin: 0 auto;
+    }
+}
+
+/* للشاشات الصغيرة جداً */
+@media (max-width: 480px) {
+    .nav-buttons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .nav-buttons button {
+        font-size: 13px;
+        padding: 10px 5px;
+    }
+    
+    /* إعادة توزيع الأزرار 2 + 2 + 3 */
+    .nav-buttons button:nth-child(1) { grid-column: 1; grid-row: 1; }
+    .nav-buttons button:nth-child(2) { grid-column: 2; grid-row: 1; }
+    .nav-buttons button:nth-child(3) { grid-column: 1; grid-row: 2; }
+    .nav-buttons button:nth-child(4) { grid-column: 2; grid-row: 2; }
+    .nav-buttons button:nth-child(5) { grid-column: 1; grid-row: 3; }
+    .nav-buttons button:nth-child(6) { grid-column: 2; grid-row: 3; }
+    .nav-buttons button:nth-child(7) { 
+        grid-column: 1 / span 2;
+        grid-row: 4;
+        width: 60%;
+        margin: 5px auto;
+    }
+}
